@@ -1,73 +1,121 @@
-# Welcome to your Lovable project
+# OutreachPilot — AI-Powered Multi-Channel Lead Outreach Platform
 
-## Project info
+A full-stack outreach automation platform that helps businesses manage and automate lead engagement across Instagram, WhatsApp, Email, and LinkedIn — with AI-powered personalization, smart follow-up sequences, and real-time analytics.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## What It Does
 
-## How can I edit this code?
+OutreachPilot replaces manual lead outreach with an intelligent automation engine:
 
-There are several ways of editing your application.
+- **Multi-Channel Outreach** — Engage leads across Instagram, WhatsApp, Email, and LinkedIn from a single dashboard
+- **AI-Powered Templates** — Dynamic message generation with smart placeholder injection based on lead data (name, business, category, city)
+- **Smart Daily Plan Engine** — Automatically schedules and prioritizes outreach tasks, respecting per-channel rate limits and safety thresholds
+- **Follow-Up Sequences** — Multi-step drip campaigns with configurable timing, channel fallback, and overdue detection
+- **Lead Scoring & Hot Leads** — Identify and prioritize high-intent prospects based on engagement signals
+- **Parallel Outreach Mode** — Run simultaneous outreach sessions with per-agent allocation overrides
+- **Real-Time Analytics** — Track reply rates, conversion metrics, and channel performance
 
-**Use Lovable**
+## Key Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### Outreach Engine
+- Configurable outreach sessions (drip mode vs parallel mode)
+- Per-channel daily/weekly caps with safety limits
+- Pause, resume, and skip controls during active sessions
+- Auto-categorization of leads (Photographer, Makeup Artist, Decorator, Caterer, Venue, DJ, Event Planner)
+- City-based targeting across multiple regions
 
-Changes made via Lovable will be committed automatically to this repo.
+### Follow-Up Automation
+- Multi-step follow-up sequences with smart scheduling
+- Overdue task detection and prioritization
+- Channel fallback — if a lead doesn't respond on Instagram, automatically try WhatsApp or Email
+- Sequence progress tracking (step X of Y)
 
-**Use your preferred IDE**
+### Analytics Dashboard
+- Channel-by-channel performance breakdown
+- Daily/weekly outreach volume tracking
+- Reply rate and conversion metrics
+- Team member performance tracking (multi-user support)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Data Management
+- CSV upload with intelligent column detection (auto-maps Instagram handles, phone numbers, emails, names)
+- Supabase-backed data storage with proper migrations
+- Export and backup capabilities
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Tech Stack
 
-Follow these steps:
+| Layer | Technology |
+|---|---|
+| Frontend | React 18 + TypeScript + Vite |
+| UI | Tailwind CSS + shadcn/ui (Radix primitives) |
+| Backend / DB | Supabase (PostgreSQL + Auth + Realtime) |
+| State | React hooks + Context API |
+| Deployment | Vercel / Lovable |
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## Architecture
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+```
+┌─────────────────────────────────────────────┐
+│              React Frontend                  │
+│  ┌──────────┐ ┌──────────┐ ┌──────────────┐│
+│  │ Outreach │ │ Follow-Up│ │  Analytics   ││
+│  │  Engine  │ │  Engine  │ │  Dashboard   ││
+│  └────┬─────┘ └────┬─────┘ └──────┬───────┘│
+│       │             │              │         │
+│  ┌────▼─────────────▼──────────────▼───────┐│
+│  │        Daily Plan Engine                ││
+│  │  (scheduling, rate limiting, priority)  ││
+│  └────────────────┬────────────────────────┘│
+│                   │                          │
+│  ┌────────────────▼────────────────────────┐│
+│  │         Supabase Client                 ││
+│  │  (auth, realtime subscriptions, CRUD)   ││
+│  └────────────────┬────────────────────────┘│
+└───────────────────┼──────────────────────────┘
+                    │
+        ┌───────────▼───────────┐
+        │      Supabase         │
+        │  PostgreSQL + Auth    │
+        │  + Realtime + Storage │
+        └───────────────────────┘
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
+## Pages
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+| Page | Description |
+|---|---|
+| `/outreach` | Main outreach workspace — run sessions, send messages, track progress |
+| `/follow-ups` | Manage and execute follow-up sequences |
+| `/hot-leads` | View and act on high-priority leads |
+| `/calls` | Phone outreach tracking |
+| `/analytics` | Performance dashboards and metrics |
+| `/upload` | CSV data import with smart column detection |
+| `/settings` | Channel configuration, templates, rate limits |
+| `/today` | Daily plan view — prioritized task list for the day |
+
+## Getting Started
+
+```bash
+# Clone the repository
+git clone https://github.com/animeshkumar2/complete-vision.git
+cd complete-vision
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env
+# Add your Supabase URL and anon key
+
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Environment Variables
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-**Use GitHub Codespaces**
+## License
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+MIT
