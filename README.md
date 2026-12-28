@@ -14,18 +14,6 @@ OutreachPilot replaces manual lead outreach with an intelligent automation engin
 - **Parallel Outreach Mode** — Run simultaneous outreach sessions with per-agent allocation overrides
 - **Real-Time Analytics** — Track reply rates, conversion metrics, and channel performance
 
-## Screenshots
-
-<!-- Add screenshots by dragging images into the GitHub editor, or place them in a /screenshots folder -->
-
-| Dashboard | Outreach Session | Analytics |
-|---|---|---|
-| ![Dashboard](screenshots/dashboard.png) | ![Outreach](screenshots/outreach.png) | ![Analytics](screenshots/analytics.png) |
-
-| Follow-Ups | Hot Leads | CSV Upload |
-|---|---|---|
-| ![Follow-Ups](screenshots/followups.png) | ![Hot Leads](screenshots/hotleads.png) | ![Upload](screenshots/upload.png) |
-
 ## Key Features
 
 ### Outreach Engine
